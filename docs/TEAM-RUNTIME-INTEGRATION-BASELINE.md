@@ -18,12 +18,12 @@ This is meaningful scheduler groundwork, but it is not yet a complete enterprise
 |---|---|---|---|
 | ZERG-TASK-CONTRACTS | Versioned task/handoff/verification schemas, validation, duplicate-key rejection, conflict analysis | Canonical work contract and receipt interface | Identity/role authorization and runtime policy enforcement remain external |
 | ZERG-HIVE-CORE | Local SQLite task scheduler, worker registry, leases, concurrency, capability matching, cooldown, queue aging, signed receipt acceptance | Canonical local scheduler; extend rather than replace | No autonomous worker runtime, adaptive scheduling, multi-host coordination, or tamper-evident event ledger |
-| ZERG-RESOURCE-GOVERNOR | Local subprocess supervisor and platform-dependent resource limits | Execution adapter boundary | Windows hard resource controls and filesystem/network isolation are incomplete |
+| ZERG-RESOURCE-GOVERNOR | Local subprocess supervisor; wall-clock process-tree termination; POSIX CPU/address-space limits; bounded captured output | Host-side execution supervision | Windows hard CPU/memory Job Objects, filesystem isolation, network egress, and provider cost/token enforcement are not implemented |
 | ZERG-OBSERVATORY | Local event/evidence ledger and schemas | Evidence projection and audit interface | Integration with Hive and tamper-evident remote replication need implementation/verification |
 | ZERG-WORKER-KIT | Skill manifest plus capability-evidence schema; Linux/Windows schema CI | Capability declarations and evidence lifecycle contract | No evidence store, cryptographic reviewer identity, or worker runtime; schema validation is not evidence verification |
 | ZERG-AGENT-CONTINUITY-CENTER | Lifecycle/continuity documentation and schemas | Handoff and checkpoint specification | No executable continuity service |
 | ZERG-FEEDBACK-ENGINE | Feedback/review workflow foundations | Human correction and quality feedback | Must prove integration and prevent feedback from silently changing policy |
-| ZERG-SAFE-WORKSPACES | Workspace isolation and rollback foundations | Per-task workspace boundary | Must verify actual OS enforcement and adversarial escape tests |
+| ZERG-SAFE-WORKSPACES | Filtered Git workspace views and Docker execution with digest-pinned non-root image, network none, read-only root/view, scoped write mounts, dropped capabilities, no-new-privileges, PID/memory/CPU limits, and zerg-gov wall-clock supervision | Candidate execution boundary; contract-scoped patch export | Exact-head Linux/Windows Python 3.11–3.13 unit matrix passed #53089369674; Docker is mocked in CI, no live daemon or adversarial escape test; no native Windows AppContainer or Linux Landlock backend |
 | OPEN-INTELLIGENCE-EXCHANGE | Identity/envelope/discovery/receipt research and protocol material | Future inter-node interoperability | Do not treat discovery or signed messages as authorization; transport and trust operations need verification |
 | Open-Swarm | Runtime/adapter experiments | Reconcile with Hive | Avoid a second competing scheduler |
 | Huffman Reverse Intelligence | Specialist analysis workload | First specialist engineering team use case | Analysis engines and adapters have separate implementation/release gates |
@@ -54,6 +54,10 @@ This is meaningful scheduler groundwork, but it is not yet a complete enterprise
 - independent reviewer identity enforcement across all workflows;
 - social-platform command adapters;
 - multi-host or federated scheduling.
+
+## Secure execution boundary evidence
+
+ZERG-SAFE-WORKSPACES now pins ZERG-TASK-CONTRACTS at `ee3f5204281a9f0568b692e910c7f561d878d01f` and ZERG-RESOURCE-GOVERNOR at `892b8702d5d686dc08863db580362ba79aae3557`. Its CI was expanded to Linux/Windows Python 3.11–3.13 and passed all six jobs on exact head `91101f81b0a42c2e1cfed15f0143f4a9b7f0df02` in [run #53089369674](https://github.com/HuffmanMainNode/ZERG-SAFE-WORKSPACES/actions/runs/53089369674). The test suite validates filtered views, scope audits, patch handling, recovery, and mocked Docker flags. It does not launch a live Docker daemon or test host/container escape. The manager also rejects Git index symlink entries overlapping declared scopes, addressing Windows symlink materialization behavior.
 
 ## New capability-evidence foundation
 
