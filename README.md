@@ -8,7 +8,7 @@ ODAF is an engineering project to build a real, operator-controlled distributed 
 
 **Repository stage: initialized — runtime not yet implemented.**
 
-This repository establishes architecture, threat model, protocol requirements, development organization, and release gates. It does not yet contain an operational distributed swarm. No simulation, mock node, diagram, or planned feature is represented as a working deployment.
+This repository establishes architecture, threat model, protocol requirements, development organization, and release gates. The new [Open Development Team Operating System](docs/OPEN-DEVELOPMENT-TEAM-OPERATING-SYSTEM.md) defines the intended human-and-agent engineering organization, fair workload allocation, agent lifecycle/cooldown, independent review, DevOps workflow, and approval-gated Discord, Telegram, and X adapters. It is an architecture contract, not an implemented team runtime. This repository does not yet contain an operational distributed swarm. No simulation, mock node, diagram, or planned feature is represented as a working deployment.
 
 The first executable milestone must prove real multi-process operation across at least two Linux hosts or isolated Linux VMs before the project claims distributed execution.
 
@@ -33,7 +33,7 @@ The first executable milestone must prove real multi-process operation across at
 6. Hybrid classical/post-quantum key establishment and signature migration.
 7. Federation, governance, and independently managed extensions.
 
-See docs/ARCHITECTURE.md, docs/PROTOCOL.md, docs/THREAT-MODEL.md, and docs/POST-QUANTUM.md.
+See [Architecture](docs/ARCHITECTURE.md), [Protocol](docs/PROTOCOL.md), [Threat Model](docs/THREAT-MODEL.md), [Post-Quantum Plan](docs/POST-QUANTUM.md), and [Open Development Team Operating System](docs/OPEN-DEVELOPMENT-TEAM-OPERATING-SYSTEM.md).
 
 ## Development
 
@@ -49,4 +49,4 @@ A feature is implemented only when code exists and tests exercise it. A feature 
 
 ## License
 
-No license has been selected. Until one is added, default copyright applies. Do not assume redistribution or modification rights.
+**Open-source publication blocker:** no license has been selected or added. Until an OSI-approved license is committed, default copyright applies and redistribution/modification rights must not be assumed. License selection and a complete third-party notice review are required before describing this repository as open source.
