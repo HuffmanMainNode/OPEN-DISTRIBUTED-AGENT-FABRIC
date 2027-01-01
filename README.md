@@ -8,7 +8,7 @@ ODAF is an engineering project to build a real, operator-controlled distributed 
 
 **Repository stage: initialized — runtime not yet implemented.**
 
-This repository establishes architecture, threat model, protocol requirements, development organization, and release gates. The new [Open Development Team Operating System](docs/OPEN-DEVELOPMENT-TEAM-OPERATING-SYSTEM.md) defines the intended human-and-agent engineering organization, fair workload allocation, agent lifecycle/cooldown, independent review, DevOps workflow, and approval-gated Discord, Telegram, and X adapters. It is an architecture contract, not an implemented team runtime. This repository does not yet contain an operational distributed swarm. No simulation, mock node, diagram, or planned feature is represented as a working deployment.
+This repository establishes architecture, threat model, protocol requirements, development organization, and release gates. The new [Open Development Team Operating System](docs/OPEN-DEVELOPMENT-TEAM-OPERATING-SYSTEM.md) and [Team Runtime Integration Baseline](docs/TEAM-RUNTIME-INTEGRATION-BASELINE.md) defines the intended human-and-agent engineering organization, fair workload allocation, agent lifecycle/cooldown, independent review, DevOps workflow, and approval-gated Discord, Telegram, and X adapters. It is an architecture contract, not an implemented team runtime. This repository does not yet contain an operational distributed swarm. No simulation, mock node, diagram, or planned feature is represented as a working deployment.
 
 The first executable milestone must prove real multi-process operation across at least two Linux hosts or isolated Linux VMs before the project claims distributed execution.
 
