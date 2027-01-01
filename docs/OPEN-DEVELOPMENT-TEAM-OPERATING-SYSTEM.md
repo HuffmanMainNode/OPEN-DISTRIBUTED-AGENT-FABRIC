@@ -186,3 +186,10 @@ This document is an architecture and build contract. It is not proof of a deploy
 - **Huffman Reverse Intelligence:** specialist engineering workload, with its own safety and evidence gates.
 
 The first implementation should extend the strongest existing components and retire redundant prototypes. Do not create a parallel orchestration stack simply to obtain a new repository name.
+
+
+## Community adapter implementation checkpoint
+
+Open-Intelligence-Exchange now contains a bounded community intake normalizer for Discord, Telegram, and X message metadata in its shared protocol layer. Every normalized record is fixed to UNTRUSTED, PENDING_REVIEW, and execution_authorized=false. It does not authenticate webhooks, connect to platforms, download attachments, execute commands, or publish messages. See the [OIX Community Channel Adapter Boundary](https://github.com/HuffmanMainNode/Open-Intelligence-Exchange/blob/main/docs/COMMUNITY-CHANNEL-ADAPTERS.md).
+
+This is a safe normalization foundation only. Live Discord/Telegram/X adapters, bot/webhook authentication, durable moderation queue, and outbound approval-gated publisher remain unimplemented.
