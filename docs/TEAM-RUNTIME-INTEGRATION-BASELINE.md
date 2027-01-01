@@ -20,7 +20,7 @@ This is meaningful scheduler groundwork, but it is not yet a complete enterprise
 | ZERG-HIVE-CORE | Local SQLite task scheduler, worker registry, leases, concurrency, capability matching, cooldown, queue aging, signed receipt acceptance | Canonical local scheduler; extend rather than replace | No autonomous worker runtime, adaptive scheduling, multi-host coordination, or tamper-evident event ledger |
 | ZERG-RESOURCE-GOVERNOR | Local subprocess supervisor and platform-dependent resource limits | Execution adapter boundary | Windows hard resource controls and filesystem/network isolation are incomplete |
 | ZERG-OBSERVATORY | Local event/evidence ledger and schemas | Evidence projection and audit interface | Integration with Hive and tamper-evident remote replication need implementation/verification |
-| ZERG-WORKER-KIT | Worker/skill manifest schema and examples | Capability manifest format candidate | No worker runtime; declarations are not competence proofs |
+| ZERG-WORKER-KIT | Skill manifest plus capability-evidence schema; Linux/Windows schema CI | Capability declarations and evidence lifecycle contract | No evidence store, cryptographic reviewer identity, or worker runtime; schema validation is not evidence verification |
 | ZERG-AGENT-CONTINUITY-CENTER | Lifecycle/continuity documentation and schemas | Handoff and checkpoint specification | No executable continuity service |
 | ZERG-FEEDBACK-ENGINE | Feedback/review workflow foundations | Human correction and quality feedback | Must prove integration and prevent feedback from silently changing policy |
 | ZERG-SAFE-WORKSPACES | Workspace isolation and rollback foundations | Per-task workspace boundary | Must verify actual OS enforcement and adversarial escape tests |
@@ -55,10 +55,14 @@ This is meaningful scheduler groundwork, but it is not yet a complete enterprise
 - social-platform command adapters;
 - multi-host or federated scheduling.
 
+## New capability-evidence foundation
+
+ZERG-WORKER-KIT now publishes `schemas/capability-evidence.schema.json` and `docs/CAPABILITY-EVIDENCE.md`. The schema separates DECLARED capability from CLAIMED, OBSERVED, VERIFIED, DISPUTED, EXPIRED, and REVOKED evidence. VERIFIED evidence requires reviewer identity, review timestamp, exact artifact SHA-256, and a review-record reference. A synthetic CLAIMED fixture is validated by seven tests across Linux and Windows Python 3.11–3.13 in [run #53088694634](https://github.com/HuffmanMainNode/ZERG-WORKER-KIT/actions/runs/53088694634). The schema does not authenticate the issuer/reviewer or store evidence, and Hive does not yet consume it for scheduling.
+
 ## Immediate engineering sequence
 
 1. **Identity model:** define distinct HUMAN, AGENT, SERVICE, and EXTERNAL_PLATFORM principals; bind worker records to stable IDs, key fingerprints, issuer, trust state, and revocation state. Do not infer identity from a display name or social handle.
-2. **Capability evidence:** preserve declared capabilities separately from verified evidence. Store evidence references, reviewer, timestamp, scope, expiry, and confidence; never turn self-declared skills into authorization.
+2. **Capability evidence:** integrate the new Worker Kit schema into a durable evidence store. Preserve declared capabilities separately from verified evidence. Store evidence references, reviewer, timestamp, scope, expiry, and revocation; never turn self-declared skills into authorization.
 3. **Fair scheduling:** formalize explainable allocation factors, capacity accounting, queue aging, task continuity, provider budgets, and anti-starvation tests. Do not optimize only for throughput.
 4. **Lifecycle policy:** add policy-controlled cooldown windows, maintenance scheduling, heartbeat thresholds, quarantine triggers, and explicit human override. Existing operator states remain the baseline until automated policies have tests.
 5. **Independent review:** define reviewer eligibility, author/reviewer separation, conflict-of-interest rules, and evidence binding to exact commits and artifacts.
