@@ -35,7 +35,10 @@ This is meaningful scheduler groundwork, but it is not yet a complete enterprise
 - required capability matching against Task Contract 0.2.0;
 - per-worker concurrency and global active-worker ceiling;
 - queue aging to reduce starvation;
+- explicit HUMAN, AGENT, and SERVICE principal type labels, immutable per worker ID;
+- re-registration that preserves existing lifecycle state, including COOLDOWN and QUARANTINED;
 - explicit AVAILABLE, BUSY, COOLDOWN, MAINTENANCE, QUARANTINED, OFFLINE, DRAINING, and RETIRED states;
+- indefinite manual cooldown or operator-timed cooldown (1–86,400 seconds), auto-cleared on the next claim after expiry with an audit event;
 - operator reason recorded for worker state changes;
 - roster output including declared capabilities, active leases, available slots, and heartbeat age/health;
 - lease expiry, explicit recovery, cancellation acknowledgement, and task event history.
